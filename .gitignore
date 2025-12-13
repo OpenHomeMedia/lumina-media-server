@@ -1,0 +1,21 @@
+# Rust
+/target
+/debug
+**/*.rs.bk
+
+# Node.js
+node_modules/
+dist/
+build/
+.env
+.DS_Store
+coverage/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.iml
+
+# OS
+Thumbs.db
