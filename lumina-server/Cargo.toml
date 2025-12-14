@@ -1,0 +1,25 @@
+[package]
+name = "lumina-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+lumina-core = { path = "../lumina-core" }
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4.4", features = ["derive"] }
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+anyhow = "1.0"
+sea-orm = { version = "1.1", features = ["sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
+axum = { version = "0.7", features = ["multipart"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+jsonwebtoken = "9.2"
+axum-extra = { version = "0.9", features = ["typed-header"] }
+headers = "0.4"
+
+
+

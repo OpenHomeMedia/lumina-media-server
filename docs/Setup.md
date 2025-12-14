@@ -12,36 +12,60 @@ rustc --version
 ```
 
 ### 2. Node.js & pnpm (Frontend)
-The web client requires Node.js (LTS) and pnpm.
+The web client requires Node.js (v18+) and npm (or pnpm).
 ```bash
-# Verify Node.js version (v18+ recommended)
 node --version
-
-# Install pnpm
-npm install -g pnpm
+npm --version
 ```
 
 ### 3. FFmpeg (Transcoding)
 FFmpeg is required for the transcoding engine.
-*   **Debian/Ubuntu:** `sudo apt install ffmpeg libavcodec-dev libavformat-dev libavutil-dev`
+*   **Debian/Ubuntu:** `sudo apt install ffmpeg`
 *   **macOS:** `brew install ffmpeg`
-*   **Windows:** Download build and add to `PATH`.
+
+### 4. Database Tools
+Install `sea-orm-cli` for managing database migrations.
+```bash
+cargo install sea-orm-cli
+```
 
 ## Getting Started
 
-1.  **Clone the repository:**
+### 1. Backend Setup
+
+1.  **Environment Variables:**
+    Create a `.env` file (optional, defaults provided for dev) or export variables:
     ```bash
-    git clone https://github.com/your-org/lumina.git
-    cd lumina
+    export DATABASE_URL="sqlite://lumina.db?mode=rwc"
+    export JWT_SECRET="your_secret_key_here"  # Required in Release mode
     ```
 
-2.  **Install Frontend Dependencies:**
+2.  **Run Migrations:**
     ```bash
-    cd web-client
-    pnpm install
+    sea-orm-cli migrate up
     ```
 
-3.  **Run Backend:**
+3.  **Start Server:**
     ```bash
     cargo run -p lumina-server
+    # Server starts at http://0.0.0.0:3000
+    # Auto-seeds 'admin' / 'admin' user if empty.
     ```
+
+### 2. Frontend Setup
+
+1.  **Install Dependencies:**
+    ```bash
+    cd lumina-web
+    npm install
+    ```
+
+2.  **Start Development Server:**
+    ```bash
+    npm run dev
+    # Client starts at http://localhost:5173
+    ```
+
+3.  **Login:**
+    Use `admin` / `admin` to log in initially.
+

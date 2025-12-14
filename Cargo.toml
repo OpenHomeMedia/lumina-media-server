@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "lumina-server",
+    "lumina-core",
+    "migration",
+]
+
+resolver = "2"
