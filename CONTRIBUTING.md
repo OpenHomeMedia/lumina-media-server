@@ -4,7 +4,8 @@ Thank you for your interest in contributing to Lumina!
 
 ## Getting Started
 1.  Fork the repository.
-2.  Clone your fork: `git clone https://github.com/yourusername/lumina.git`.
+2.  Clone your fork: `git clone https://github.com/OpenHomeMedia/lumina-media-server.git`.
+
 3.  Install dependencies (see [Setup.md](docs/Setup.md)).
 
 ## Pull Requests
